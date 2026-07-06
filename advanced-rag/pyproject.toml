@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advanced-rag"
+version = "0.1.0"
+description = "Enterprise-grade Advanced RAG: FastAPI service layer + LangChain orchestration with Llama 3 (Ollama), hybrid retrieval (Qdrant dense + BM25 + Neo4j Graph-RAG), semantic & parent-child chunking, cross-encoder re-ranking, hard metadata filtering, multi-turn memory, PII masking, and RAGAS evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "langchain-core>=0.3.20",
+    "langchain-ollama>=0.2.2",
+    "langchain-text-splitters>=0.3",
+    "qdrant-client>=1.10",
+    "neo4j>=5.19",
+    "rank-bm25>=0.2.2",
+    "fastembed>=0.3",
+]
+
+[project.optional-dependencies]
+eval = ["ragas>=0.2", "datasets>=2.19"]
+ui = ["streamlit>=1.33", "requests>=2.31"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "rag_core*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
